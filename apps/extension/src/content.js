@@ -27,6 +27,23 @@ async function isDoocsEditor() {
 ;(async function () {
   'use strict'
 
+  if (window.top !== window) {
+    const { hostname, protocol, pathname, origin } = window.location
+    if (
+      protocol !== 'http:' ||
+      (hostname !== '127.0.0.1' && hostname !== 'localhost') ||
+      pathname !== '/md-wechat/editor/' ||
+      window.parent !== window.top
+    )
+      return
+
+    try {
+      if (window.parent.location.origin !== origin) return
+    } catch {
+      return
+    }
+  }
+
   // 华为云开发者博客页面：自动获取并缓存用户信息
   if (window.location.hostname.includes('huaweicloud.com')) {
     console.log('[COSE] 检测到华为云页面')
